@@ -4,6 +4,8 @@ import { InputBox } from "../components/InputBox";
 import { NavBar } from "../components/NavBar";
 import axios from "axios";
 import { useNavigate, useSearchParams } from "react-router-dom";
+const backendURL = import.meta.env.VITE_BACKEND_URL;
+
 
 
 export function UpdateExpensePage() {
@@ -20,7 +22,7 @@ export function UpdateExpensePage() {
 
     useEffect(()=> {
         const fetchExpense = async () => {
-            const response =await  axios.get("http://localhost:3000/api/expense/get?ExpenseId="+ expenseId , {
+            const response =await  axios.get(`${backendURL}/expense/get?ExpenseId=`+ expenseId , {
                 headers: {
                     Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
                 }
@@ -87,11 +89,13 @@ export function UpdateExpensePage() {
  val={amount}/>
 
                     <Button label={"Update"} onClick={async ()=> {
-                        await axios.put("http://localhost:3000/api/expense/update?ExpenseId="+ expenseId, {
+                        await axios.put(`${backendURL}/expense/update?ExpenseId=`+ expenseId, {
                             title, category, date, amount
                         }, {
                             headers: {
-                                Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                                // Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                    
+                                Authorization: localStorage.getItem('token')
                             }
                         })
 

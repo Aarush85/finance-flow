@@ -17,7 +17,9 @@ export function useSummarizeData() {
     const fetchData = async () => {
       const headers = {
         Authorization:
-          "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg",
+          // "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg",
+          "Bearer " + localStorage.getItem('token')
+
       };
 
       try {
@@ -29,12 +31,12 @@ export function useSummarizeData() {
         const incomeSum = incomeRes.data.IncomeObj.reduce((sum, inc) => sum + inc.amount, 0);
         const expenseSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => sum + exp.amount, 0);
 
-        const travelSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Travel")? sum + exp.amount: sum,0 )
-        const grocerySum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Groceries")? sum + exp.amount: sum,0 )
-        const rentSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Rent")? sum + exp.amount: sum,0 )
-        const restaurantSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Restaurant")? sum + exp.amount: sum,0 )
-        const coffeeSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Coffee")? sum + exp.amount: sum,0 )
-        const streamingSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Streaming")? sum + exp.amount: sum,0 )
+        const travelSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Travel") ? sum + exp.amount : sum, 0)
+        const grocerySum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Groceries") ? sum + exp.amount : sum, 0)
+        const rentSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Rent") ? sum + exp.amount : sum, 0)
+        const restaurantSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Restaurant") ? sum + exp.amount : sum, 0)
+        const coffeeSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Coffee") ? sum + exp.amount : sum, 0)
+        const streamingSum = expenseRes.data.ExpenseObj.reduce((sum, exp) => (exp.category === "Streaming") ? sum + exp.amount : sum, 0)
 
         setTravel(travelSum);
         setGroceries(grocerySum);
@@ -56,5 +58,5 @@ export function useSummarizeData() {
 
   const totalSaving = totalIncome - totalExpense;
 
-  return { totalIncome, totalExpense, totalSaving, loading , travel, groceries, rent, restaurant, coffee, streaming};
+  return { totalIncome, totalExpense, totalSaving, loading, travel, groceries, rent, restaurant, coffee, streaming };
 }

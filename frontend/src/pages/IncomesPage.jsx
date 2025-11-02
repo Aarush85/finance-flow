@@ -8,6 +8,8 @@ import popcorn from "../assets/popcorn.png"
 import foldedMap from "../assets/foldedmap.jpg"
 import restaurant from "../assets/restaurant.jpg"
 import cart from "../assets/shoppingcart.jpg";
+const backendURL = import.meta.env.VITE_BACKEND_URL;
+
 
 import axios from "axios"
 
@@ -33,10 +35,11 @@ export function IncomesPage() {
     useEffect(() => {
 
         const fetchincomes = async () => {
-            const response = await axios.get("http://localhost:3000/api/income/getAll",
+            const response = await axios.get(`${backendURL}/income/getAll`,
                 {
                     headers: {
-                        Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                        // Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                        Authorization: "Bearer " + localStorage.getItem('token')
                     }
                 }
             )

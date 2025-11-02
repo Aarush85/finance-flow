@@ -4,6 +4,13 @@ import { InputBox } from "../components/InputBox";
 import { NavBar } from "../components/NavBar";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import rent from "../assets/rent.png"
+import cofee from "../assets/cofee.svg"
+import popcorn from "../assets/popcorn.png"
+import foldedMap from "../assets/foldedmap.jpg"
+import restaurant from "../assets/restaurant.jpg"
+import cart from "../assets/shoppingcart.jpg";
+const backendURL = import.meta.env.VITE_BACKEND_URL;
 
 
 export function AddExpensePage() {
@@ -39,9 +46,15 @@ export function AddExpensePage() {
 
                         {dropdownOpen && (
                             <div className="absolute w-74 justify-center bg-white rounded-lg overflow-auto shadow-lg border border-gray-300 mt-1">
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Food"); setDropdownOpen(!dropdownOpen)}}>Food</div>
+                                <div className="hover:bg-gray-200 cursor-pointer flex" onClick={(e) => {setCategory("Travel"); setDropdownOpen(!dropdownOpen)}}>
+                                        <img src={foldedMap} alt="" className="h-7 w-6 mr-15 ml-10" />
+                                    Travel</div>
                                 <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Restaurant"); setDropdownOpen(!dropdownOpen)}}>Restaurant</div>
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Leisure"); setDropdownOpen(!dropdownOpen)}}>Leisure</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Groceries"); setDropdownOpen(!dropdownOpen)}}>Groceries</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Rent"); setDropdownOpen(!dropdownOpen)}}>Rent</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Coffee"); setDropdownOpen(!dropdownOpen)}}>Coffee</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Streaming"); setDropdownOpen(!dropdownOpen)}}>Streaming</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Car"); setDropdownOpen(!dropdownOpen)}}>Car</div>
                             </div>
                         )}
                     </div>
@@ -56,11 +69,12 @@ export function AddExpensePage() {
                     <InputBox label={"Amount"} placeholder={"Enter the amount"} onChange={(e) => setAmount((parseInt)(e.target.value))}/>
 
                     <Button label={"Add"} onClick={async ()=> {
-                        await axios.post("http://localhost:3000/api/expense/add", {
+                        await axios.post(`${backendURL}/expense/add`, {
                             title, category, date, amount
                         }, {
                             headers: {
-                                Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                                // Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                                Authorization: "Bearer" + localStorage.getItem('token')
                             }
                         })
 

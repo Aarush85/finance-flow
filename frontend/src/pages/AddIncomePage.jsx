@@ -4,6 +4,7 @@ import { InputBox } from "../components/InputBox";
 import { NavBar } from "../components/NavBar";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+const backendURL = import.meta.env.VITE_BACKEND_URL;
 
 
 export function AddIncomePage() {
@@ -21,7 +22,7 @@ export function AddIncomePage() {
                 <div className="bg-white h-max w-84 rounded-lg text-center px-5 p-2 pt-6 pb-4 shadow-lg">
                     <div className="font-semibold text-3xl  pb-5">Add New Income</div>
 
-                    <InputBox label={"Title"} placeholder={"Enter the title"} onChange={(e)=> setTitle(e.target.value)} />
+                    <InputBox label={"Title"} placeholder={"Enter the title"} onChange={(e) => setTitle(e.target.value)} />
                     {/* <InputBox label={"Category"} placeholder={"Enter the category"} /> */}
 
                     <div >
@@ -39,11 +40,11 @@ export function AddIncomePage() {
 
                         {dropdownOpen && (
                             <div className="absolute w-74 justify-center bg-white rounded-lg overflow-auto shadow-lg border border-gray-300 mt-1">
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Job"); setDropdownOpen(!dropdownOpen)}}>Job</div>
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Part-time"); setDropdownOpen(!dropdownOpen)}}>Part-time</div>
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Investments"); setDropdownOpen(!dropdownOpen)}}>Investments</div>
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Freelancing"); setDropdownOpen(!dropdownOpen)}}>Freelancing</div>
-                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => {setCategory("Rental Income"); setDropdownOpen(!dropdownOpen)}}>Rental Income</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => { setCategory("Job"); setDropdownOpen(!dropdownOpen) }}>Job</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => { setCategory("Part-time"); setDropdownOpen(!dropdownOpen) }}>Part-time</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => { setCategory("Investments"); setDropdownOpen(!dropdownOpen) }}>Investments</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => { setCategory("Freelancing"); setDropdownOpen(!dropdownOpen) }}>Freelancing</div>
+                                <div className="hover:bg-gray-200 cursor-pointer" onClick={(e) => { setCategory("Rental Income"); setDropdownOpen(!dropdownOpen) }}>Rental Income</div>
                             </div>
                         )}
                     </div>
@@ -52,24 +53,26 @@ export function AddIncomePage() {
                         <div className="text-left font-medium text-lg py-2">
                             Date
                         </div>
-                        <input type="date" className="rounded-md w-full border border-gray-300 placeholder:font-medium placeholder:text-gray-300 px-2 py-1" placeholder={"Select the date"} onChange={(e) => setDate(e.target.value)}/>
+                        <input type="date" className="rounded-md w-full border border-gray-300 placeholder:font-medium placeholder:text-gray-300 px-2 py-1" placeholder={"Select the date"} onChange={(e) => setDate(e.target.value)} />
                     </div>
 
-                    <InputBox label={"Amount"} placeholder={"Enter the amount"} onChange={(e) => setAmount((parseInt)(e.target.value))}/>
+                    <InputBox label={"Amount"} placeholder={"Enter the amount"} onChange={(e) => setAmount((parseInt)(e.target.value))} />
 
-                    <Button label={"Add"} onClick={async ()=> {
-                        await axios.post("http://localhost:3000/api/income/add", {
+                    <Button label={"Add"} onClick={async () => {
+                        await axios.post(`${backendURL}/income/add`, {
                             title, category, date, amount
                         }, {
                             headers: {
-                                Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                                // Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODY1NDhmOGFiODU2MjkyZDM3MDQ3ZTYiLCJpYXQiOjE3NTE0NjgyODB9.6mzoLB11EB8oi370dpJbyfaM39KrsMx0SBIDZUkwFwg"
+                                Authorization: "Bearer" + localStorage.getItem('token')
+
                             }
                         })
 
                         alert("New income added succefully");
                         navigate("/incomes");
 
-                    }}/>
+                    }} />
                 </div>
             </div>
         </div>

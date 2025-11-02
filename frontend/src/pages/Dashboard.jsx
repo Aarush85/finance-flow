@@ -7,6 +7,7 @@ import { useSummarizeData } from "../data/useSummarizeData";
 
 
 
+
 export function Dashboard() {
 
     const { totalIncome, totalExpense, totalSaving, loading, travel, groceries, rent, restaurant, coffee, streaming } = useSummarizeData();
